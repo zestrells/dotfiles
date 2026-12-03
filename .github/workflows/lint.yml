@@ -1,0 +1,19 @@
+name: lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: |
+          brew install shellcheck
+          shellcheck install.sh .macos
+      - name: zsh syntax
+        run: zsh -n .zshrc aliases.zsh path.zsh
+      - name: Brewfile parses
+        run: brew bundle list --file Brewfile --all >/dev/null

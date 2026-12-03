@@ -1,0 +1,43 @@
+# Starship prompt — symlinked to ~/.config/starship.toml by install.sh.
+# Styled after the old `minimal` theme: git info + `$` on the left, short cwd on the right.
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = false
+format = "$git_branch$git_status$python$nodejs$kubernetes$character"
+right_format = "$directory$cmd_duration"
+
+[character]
+success_symbol = "[\\$](green)"
+error_symbol = "[\\$](red)"
+vimcmd_symbol = "[·](green)"
+
+[directory]
+truncation_length = 2
+truncate_to_repo = false
+style = "dimmed white"
+
+[git_branch]
+format = "[$branch]($style) "
+style = "white"
+
+[git_status]
+format = "[$all_status$ahead_behind]($style) "
+style = "yellow"
+
+[python]
+format = "[$virtualenv]($style) "
+style = "dimmed white"
+
+[nodejs]
+disabled = true
+
+# Shows the kube context only when one is set; handy with kubectx
+[kubernetes]
+disabled = false
+format = "[⎈ $context]($style) "
+style = "blue"
+
+[cmd_duration]
+min_time = 3000
+format = " [$duration]($style)"
+style = "dimmed yellow"
