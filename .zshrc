@@ -51,9 +51,6 @@ HIST_STAMPS="dd/mm/yyyy"
 
 ZSH_CUSTOM=$DOTFILES
 
-# Path to your oh-my-zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
-
 plugins=(
   gh
   git
@@ -69,11 +66,11 @@ export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
 
 # tfswitch
-export PATH="$PATH:/Users/zestrella/bin"
+export PATH="$PATH:$HOME/bin"
 
 # GPG Config
 export SSH_AUTH_SOCK=$HOME/.gnupg/S.gpg-agent.ssh
-pgrep gpg-agent || gpg-agent --daemon --enable-ssh-support
+pgrep -q gpg-agent || gpg-agent --daemon --enable-ssh-support
 
 # GPG
 export GPG_TTY=$(tty)
@@ -83,10 +80,9 @@ function switchyubi() {
   gpg --card-status
 }
 
-export PATH="/opt/homebrew/opt/node@16/bin:$PATH"
 export PYENV_ROOT="$HOME/.pyenv"
 command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
+command -v pyenv >/dev/null && eval "$(pyenv init -)"
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f '/Users/zacharyestrella/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/zacharyestrella/Downloads/google-cloud-sdk/path.zsh.inc'; fi
 

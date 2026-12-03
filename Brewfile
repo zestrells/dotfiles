@@ -1,15 +1,11 @@
 # Taps
 # tap "ethereum/ethereum"
 tap "exoscale/tap"
-tap "github/gh"
+tap "hashicorp/tap"
 tap "gromgit/fuse"
-tap "homebrew/bundle"
-tap "homebrew/cask-versions"
 tap "johanhaleby/kubetail"
 tap "teamookla/speedtest"
-tap "warrensbox/tap"
 
-tap 'homebrew/bundle'
 
 # Binaries
 brew 'awscli'
@@ -18,13 +14,15 @@ brew 'coreutils' # Those that come with macOS are outdated
 brew 'ffmpeg' # Audio conversion
 brew 'gh'
 brew 'git'
+brew 'gnupg' # used by .zshrc gpg-agent/Yubikey setup
+brew 'pyenv' # used by .zshrc
 brew 'grep'
 brew 'httpie'
 brew 'jq'
 brew 'mackup'
 brew 'mas' # Mac App Store manager
 brew 'pkg-config' # https://github.com/driesvints/dotfiles/issues/20
-brew 'svn' # Needed to install fonts
+brew 'subversion' # Needed to install fonts
 brew 'zsh-autocomplete'
 
 # DevOps
@@ -36,7 +34,7 @@ brew "go"
 brew "grep"
 brew "helm"
 brew "hugo"
-brew "ipfs"
+brew "kubo" # was ipfs (renamed)
 brew "istioctl"
 brew "jq"
 brew "kubeconform"
@@ -51,17 +49,17 @@ brew "pinentry-mac"
 brew "pre-commit"
 brew "solidity", link: false
 brew "tailscale"
-brew "terraform"
+brew "hashicorp/tap/terraform"
 brew "terraform-docs"
 brew "terragrunt"
-brew "tflint"
+# brew "tflint" # removed from homebrew-core; see TODO.md
 brew "tfsec"
 brew "yamale"
 brew "yamllint"
 brew "ykman"
 
 # brew "exoscale/tap/exoscale-cli"
-brew "warrensbox/tap/tfswitch"
+brew "tfswitch" # moved to homebrew-core
 
 # Spatie Medialibrary
 # brew 'jpegoptim'
@@ -78,12 +76,12 @@ brew 'yarn'
 cask '1password'
 cask 'bitwarden'
 # cask 'discord'
-cask 'docker'
+cask 'docker-desktop'
 cask 'figma'
 cask 'firefox'
 cask 'github'
 cask 'google-chrome'
-cask 'httpie'
+cask 'httpie-desktop'
 cask 'imageoptim'
 cask 'slack'
 cask 'spotify'
@@ -94,7 +92,6 @@ cask 'zoom'
 
 # Quicklook
 cask 'qlmarkdown'
-cask 'quicklook-json'
 
 # Fonts
 cask 'font-lato'
@@ -102,13 +99,13 @@ cask 'font-open-sans'
 cask 'font-roboto'
 cask 'font-source-code-pro-for-powerline'
 cask 'font-source-code-pro'
-cask 'font-source-sans-pro'
-cask 'font-source-serif-pro'
+cask 'font-source-sans-3' # renamed from font-source-sans-pro
+cask 'font-source-serif-4' # renamed from font-source-serif-pro
 
 # Mac App Store
 mas 'Giphy Capture', id: 668208984
-mas 'Keynote', id: 409183694
-mas 'Numbers', id: 409203825
+# mas 'Keynote', id: 409183694
+# mas 'Numbers', id: 409203825
 mas 'Speedtest', id: 1153157709
 
 # VSCode
@@ -140,7 +137,6 @@ vscode "ms-vscode.remote-explorer"
 vscode "mvllow.rose-pine"
 vscode "redhat.vscode-yaml"
 vscode "shakram02.bash-beautify"
-vscode "simonsiefke.prettier-vscode"
 vscode "tim-koehler.helm-intellisense"
 vscode "tintinweb.graphviz-interactive-preview"
 vscode "tintinweb.solidity-visual-auditor"
