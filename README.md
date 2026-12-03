@@ -1,58 +1,63 @@
-## A Fresh macOS Setup
+# dotfiles
 
-These instructions are for setting up new Mac devices. Instead, if you want to get started building your own dotfiles, you can [find those instructions below](#your-own-dotfiles).
+My macOS setup: zsh + Oh My Zsh + Starship, Homebrew packages, git/SSH, and macOS defaults.
+Tested on macOS 27 (Apple silicon) with Homebrew 7.
 
-### Backup your data
-
-If you're migrating from an existing Mac, you should first make sure to backup all of your existing data. Go through the checklist below to make sure you didn't forget anything before you migrate.
-
-- Did you commit and push any changes/branches to your git repositories?
-- Did you remember to save all important documents from non-iCloud directories?
-- Did you save all of your work from apps which aren't synced through iCloud?
-- Did you remember to export important data from your local database?
-- Did you update [mackup](https://github.com/lra/mackup) to the latest version and ran `mackup backup`?
-
-### Setting up your Mac
-
-After backing up your old Mac you may now follow these install instructions to setup a new one.
-
-1. Clone this repo to `~/.dotfiles` with:
-
-    ```zsh
-    git clone --recursive git@github.com:zestrells/dotfiles.git ~/.dotfiles
-    ```
-
-2. Run the installation with:
-
-    ```zsh
-    cd ~/.dotfiles && bash fresh.sh
-    ```
-
-3. After mackup is synced with your cloud storage, restore preferences by running `mackup restore`
-
-> 💡 You can use a different location than `~/.dotfiles` if you want. Make sure you also update the references in the [`.zshrc`](./.zshrc#L2) and [`fresh.sh`](./fresh.sh#L20) files.
-
-### Cleaning your old Mac (optionally)
-
-After you've set up your new Mac you may want to wipe and clean install your old Mac. Follow [this article](https://support.apple.com/guide/mac-help/erase-and-reinstall-macos-mh27903/mac) to do that. Remember to [backup your data](#backup-your-data) first!
-
-## Your Own Dotfiles
-
-**Please note that the instructions below assume you already have set up Oh My Zsh so make sure to first [install Oh My Zsh](https://github.com/robbyrussell/oh-my-zsh#getting-started) before you continue.**
-
-If you want to start with your own dotfiles from this setup, it's pretty easy to do so. First of all you'll need to fork this repo. After that you can tweak it the way you want.
-
-Go through the [`.macos`](./.macos) file and adjust the settings to your liking. You can find much more settings at [the original script by Mathias Bynens](https://github.com/mathiasbynens/dotfiles/blob/master/.macos) and [Kevin Suttle's macOS Defaults project](https://github.com/kevinSuttle/MacOS-Defaults).
-
-Check out the [`Brewfile`](./Brewfile) file and adjust the apps you want to install for your machine. Use [their search page](https://formulae.brew.sh/cask/) to check if the app you want to install is available.
-
-Check out the [`aliases.zsh`](./aliases.zsh) file and add your own aliases. If you need to tweak your `$PATH` check out the [`path.zsh`](./path.zsh) file. These files get loaded in because the `$ZSH_CUSTOM` setting points to the `.dotfiles` directory. You can adjust the [`.zshrc`](./.zshrc) file to your liking to tweak your Oh My Zsh setup. More info about how to customize Oh My Zsh can be found [here](https://github.com/robbyrussell/oh-my-zsh/wiki/Customization).
-
-When installing these dotfiles for the first time you'll need to backup all of your settings with Mackup. Install Mackup and backup your settings with the commands below. Your settings will be synced to iCloud so you can use them to sync between computers and reinstall them when reinstalling your Mac. If you want to save your settings to a different directory or different storage than iCloud, [checkout the documentation](https://github.com/lra/mackup/blob/master/doc/README.md#storage). Also make sure your `.zshrc` file is symlinked from your dotfiles repo to your home directory. 
+## New Mac
 
 ```zsh
-brew install mackup
-mackup backup
+xcode-select --install          # git + compilers, if not already installed
+git clone https://github.com/zestrells/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles && ./install.sh --computer-name "Zachary's Mac mini" --timezone America/New_York
 ```
 
-.macos inspired by [Mathias Bynens](https://github.com/mathiasbynens/dotfiles/blob/master/.macos) and [Kevin Suttle's](https://github.com/kevinSuttle/MacOS-Defaults) repos.
+Run it from a real terminal (Terminal.app): Homebrew casks and App Store installs prompt
+for your password. `install.sh` is safe to re-run; every step skips what's already done.
+
+It will:
+
+1. Install Homebrew and Oh My Zsh if missing
+2. Symlink `.zshrc`, `.gitconfig` and `starship.toml` (backing up anything already there)
+3. `brew bundle` the [`Brewfile`](./Brewfile), install `tflint` and Node LTS
+4. Create `~/.ssh/id_ed25519` if missing, sign in with `gh`, and add the key to GitHub
+   for both SSH auth and commit signing
+5. Apply [`.macos`](./.macos) defaults (skip with `--skip-macos`)
+
+After that, switch the remote to SSH: `git -C ~/.dotfiles remote set-url origin git@github.com:zestrells/dotfiles.git`.
+
+### Work machine
+
+Work-specific config is opt-in and never committed:
+
+```zsh
+./install.sh --workspace openspace
+```
+
+See [`workspaces/README.md`](./workspaces/README.md). Without `--workspace`, nothing
+work-related is created or loaded.
+
+## What's where
+
+| File | Purpose |
+|---|---|
+| `install.sh` | Bootstrap / re-sync script (`--help` for options) |
+| `Brewfile` | CLI tools, apps, fonts, VS Code extensions. Crypto/Solidity and Terraform are kept commented out. |
+| `.zshrc` | Shell config. Oh My Zsh with `git` and `gh` plugins, Homebrew zsh plugins, pyenv, fnm, Starship |
+| `aliases.zsh`, `path.zsh` | Auto-loaded by Oh My Zsh (`ZSH_CUSTOM=$DOTFILES` sources every `*.zsh` here) |
+| `starship.toml` | Prompt: git + `$` on the left, short cwd on the right, kube context when set |
+| `.gitconfig` | Identity, SSH commit signing, sane defaults. Overrides go in `~/.gitconfig.local` |
+| `.gitignore_global` | Global gitignore (OS/editor junk) |
+| `.macos` | macOS defaults. `COMPUTER_NAME` / `TIMEZONE` env vars are optional |
+| `workspaces/` | Opt-in, gitignored work config |
+
+Machine-only shell settings go in `~/.zshrc.local`; it's sourced last and isn't tracked.
+
+## Notes
+
+- Third-party Homebrew taps need `brew trust` (Homebrew 5+). `install.sh` trusts the ones the Brewfile uses.
+- If a cask fails with `chgrp ... Operation not permitted`, give your terminal **App Management**
+  access in System Settings → Privacy & Security.
+- `.macos` skips Safari/Mail settings: those apps are sandboxed and need Full Disk Access.
+
+`.macos` started from [Mathias Bynens' dotfiles](https://github.com/mathiasbynens/dotfiles/blob/master/.macos).
+The repo started as a fork of [driesvints/dotfiles](https://github.com/driesvints/dotfiles).
