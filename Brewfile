@@ -1,123 +1,120 @@
+# Brewfile — install with `brew bundle --file ~/.dotfiles/Brewfile`
+# Workspace-specific extras live in workspaces/<name>/Brewfile (opt-in, gitignored).
+#
+# Third-party taps must be trusted under Homebrew 5+: install.sh runs `brew trust` for these.
+
 # Taps
-# tap "ethereum/ethereum"
-tap "exoscale/tap"
-tap "hashicorp/tap"
-tap "gromgit/fuse"
 tap "johanhaleby/kubetail"
-tap "teamookla/speedtest"
+# tap "ethereum/ethereum"
 
+# ── Shell ────────────────────────────────────────────────────────────────────
+brew "starship"                        # prompt (config: starship.toml)
+brew "zsh-autosuggestions"
+brew "zsh-history-substring-search"
+brew "zsh-syntax-highlighting"
 
-# Binaries
-brew 'awscli'
-brew 'bash' # Latest Bash version
-brew 'coreutils' # Those that come with macOS are outdated
-brew 'ffmpeg' # Audio conversion
-brew 'gh'
-brew 'git'
-brew 'gnupg' # used by .zshrc gpg-agent/Yubikey setup
-brew 'pyenv' # used by .zshrc
-brew 'grep'
-brew 'httpie'
-brew 'jq'
-brew 'mackup'
-brew 'mas' # Mac App Store manager
-brew 'pkg-config' # https://github.com/driesvints/dotfiles/issues/20
-brew 'subversion' # Needed to install fonts
-brew 'zsh-autocomplete'
+# ── Core CLI ─────────────────────────────────────────────────────────────────
+brew "bash"                            # latest Bash (macOS ships 3.2)
+brew "coreutils"                       # GNU ls etc. (used by `ll` alias)
+brew "ffmpeg"
+brew "gh"
+brew "git"
+brew "gnupg"                           # needed by pass / git-crypt
+brew "grep"
+brew "httpie"
+brew "jq"
+brew "mas"                             # Mac App Store CLI
+brew "parallel"
+brew "pkgconf"                         # was pkg-config
+brew "shellcheck"
 
-# DevOps
-cask "1password-cli"
+# ── Languages ────────────────────────────────────────────────────────────────
+brew "fnm"                             # Node version manager (`fnm install --lts`)
+brew "go"
+brew "pyenv"
+brew "yarn"
+
+# ── Cloud / infra ────────────────────────────────────────────────────────────
+brew "awscli"
+brew "okta-aws-cli"
+brew "opentofu"
+# brew "hashicorp/tap/terraform"       # BSL, not in homebrew-core; needs `tap "hashicorp/tap"` + `brew trust hashicorp/tap`
+# brew "tfswitch"                      # Terraform version switcher (homebrew-core)
+brew "terraform-docs"
+brew "terragrunt"
+brew "trivy"                           # replaces tfsec (`trivy config .`)
+# tflint is not in Homebrew any more; install.sh runs `go install` for it
+
+# ── Kubernetes ───────────────────────────────────────────────────────────────
 brew "argocd"
 brew "chart-testing"
-brew "git-crypt"
-brew "go"
-brew "grep"
 brew "helm"
-brew "hugo"
-brew "kubo" # was ipfs (renamed)
 brew "istioctl"
-brew "jq"
+brew "johanhaleby/kubetail/kubetail"   # tail logs from many pods (core `kubetail` is a different tool)
 brew "kubeconform"
 brew "kubectx"
 brew "kubeseal"
-brew "kubetail"
-brew "okta-aws-cli"
-brew "opentofu"
-brew "parallel"
-brew "pass"
-brew "pinentry-mac"
+
+# ── Lint / validation ────────────────────────────────────────────────────────
 brew "pre-commit"
-brew "solidity", link: false
-brew "tailscale"
-brew "hashicorp/tap/terraform"
-brew "terraform-docs"
-brew "terragrunt"
-# brew "tflint" # removed from homebrew-core; see TODO.md
-brew "tfsec"
 brew "yamale"
 brew "yamllint"
+
+# ── Security / secrets ───────────────────────────────────────────────────────
+brew "bitwarden-cli"
+brew "git-crypt"
+brew "pass"
+brew "pinentry-mac"
 brew "ykman"
 
-# brew "exoscale/tap/exoscale-cli"
-brew "tfswitch" # moved to homebrew-core
+# ── Misc ─────────────────────────────────────────────────────────────────────
+brew "hugo"
+brew "tailscale"
 
-# Spatie Medialibrary
-# brew 'jpegoptim'
-# brew 'optipng'
-# brew 'pngquant'
-# brew 'svgo'
-# brew 'gifsicle'
+# ── Crypto / Solidity (verified installable 2026-12-03; uncomment to use) ────
+# brew "kubo"                          # IPFS (was `ipfs`)
+# brew "solidity", link: false
 
-# Development
-# brew 'imagemagick'
-brew 'yarn'
+# ── Apps ─────────────────────────────────────────────────────────────────────
+cask "bitwarden"
+cask "docker-desktop"                  # includes the docker CLI
+cask "figma"
+cask "firefox"
+cask "github"                          # GitHub Desktop
+cask "google-chrome"
+cask "httpie-desktop"
+cask "imageoptim"
+cask "slack"
+cask "spotify"
+cask "the-unarchiver"
+cask "visual-studio-code"
+cask "zoom"
+# cask "discord"
+# cask "telegram-desktop"
 
-# Apps
-cask '1password'
-cask 'bitwarden'
-# cask 'discord'
-cask 'docker-desktop'
-cask 'figma'
-cask 'firefox'
-cask 'github'
-cask 'google-chrome'
-cask 'httpie-desktop'
-cask 'imageoptim'
-cask 'slack'
-cask 'spotify'
-# cask 'telegram-desktop'
-cask 'the-unarchiver'
-cask 'visual-studio-code'
-cask 'zoom'
-
-# Quicklook
-cask 'qlmarkdown'
+# Quick Look
+cask "qlmarkdown"
 
 # Fonts
-cask 'font-lato'
-cask 'font-open-sans'
-cask 'font-roboto'
-cask 'font-source-code-pro-for-powerline'
-cask 'font-source-code-pro'
-cask 'font-source-sans-3' # renamed from font-source-sans-pro
-cask 'font-source-serif-4' # renamed from font-source-serif-pro
+cask "font-open-sans"
+cask "font-roboto"
+cask "font-source-code-pro"
+cask "font-source-code-pro-for-powerline"
+cask "font-source-sans-3"
+cask "font-source-serif-4"
+# cask "font-lato"                     # upstream download returns 403 (2026-12-03)
 
-# Mac App Store
-mas 'Giphy Capture', id: 668208984
-# mas 'Keynote', id: 409183694
-# mas 'Numbers', id: 409203825
-mas 'Speedtest', id: 1153157709
+# ── Mac App Store (needs App Store sign-in; run from a real terminal) ────────
+mas "Giphy Capture", id: 668208984
+mas "Speedtest", id: 1153157709
+# Keynote and Numbers ship with macOS 27 ("Creator Studio" editions)
 
-# VSCode
+# ── VS Code ──────────────────────────────────────────────────────────────────
 vscode "aaron-bond.better-comments"
 vscode "coder.coder-remote"
-vscode "enkia.enki-vscode-theme"
 vscode "esbenp.prettier-vscode"
 vscode "github.vscode-github-actions"
-vscode "hashicorp.terraform"
 vscode "jebbs.plantuml"
-vscode "me-dutour-mathieu.vscode-github-actions"
-vscode "monokai.theme-monokai-pro-vscode"
 vscode "ms-azuretools.vscode-docker"
 vscode "ms-kubernetes-tools.vscode-kubernetes-tools"
 vscode "ms-python.debugpy"
@@ -134,14 +131,19 @@ vscode "ms-vscode-remote.remote-ssh"
 vscode "ms-vscode-remote.remote-ssh-edit"
 vscode "ms-vscode.makefile-tools"
 vscode "ms-vscode.remote-explorer"
-vscode "mvllow.rose-pine"
+vscode "opentofu.vscode-opentofu"
 vscode "redhat.vscode-yaml"
 vscode "shakram02.bash-beautify"
 vscode "tim-koehler.helm-intellisense"
 vscode "tintinweb.graphviz-interactive-preview"
-vscode "tintinweb.solidity-visual-auditor"
-vscode "tintinweb.vscode-ethover"
 vscode "tintinweb.vscode-inline-bookmarks"
-vscode "tintinweb.vscode-solidity-flattener"
-vscode "tintinweb.vscode-solidity-language"
+# Themes
+vscode "enkia.enki-vscode-theme"
+vscode "monokai.theme-monokai-pro-vscode"
+vscode "mvllow.rose-pine"
 vscode "zhuangtongfa.material-theme"
+# Solidity (uncomment with the crypto section above)
+# vscode "tintinweb.solidity-visual-auditor"
+# vscode "tintinweb.vscode-ethover"
+# vscode "tintinweb.vscode-solidity-flattener"
+# vscode "tintinweb.vscode-solidity-language"
